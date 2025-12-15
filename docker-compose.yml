@@ -1,0 +1,33 @@
+version: '3.9'
+
+services:
+
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    container_name: anime_train
+    volumes:
+      - ./model:/model
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: anime_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./model:/app/model
+    depends_on:
+      - train
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    container_name: anime_ui
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
